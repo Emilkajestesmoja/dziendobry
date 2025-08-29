@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dzień dobry kochanie!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(to bottom, #87CEEB 0%, #FFE4B5 50%, #FFB6C1 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Chmurki */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.8;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+        }
+
+        .cloud1 {
+            width: 100px;
+            height: 40px;
+            top: 20%;
+            left: 20%;
+            animation: float 20s infinite;
+        }
+
+        .cloud1::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .cloud1::after {
+            width: 60px;
+            height: 40px;
+            top: -15px;
+            right: 10px;
+        }
+
+        .cloud2 {
+            width: 80px;
+            height: 35px;
+            top: 30%;
+            right: 30%;
+            animation: float 25s infinite;
+        }
+
+        .cloud2::before {
+            width: 40px;
+            height: 40px;
+            top: -20px;
+            left: 15px;
+        }
+
+        .cloud2::after {
+            width: 50px;
+            height: 35px;
+            top: -10px;
+            right: 15px;
+        }
+
+        /* Słońce */
+        .sun {
+            position: absolute;
+            top: 10%;
+            right: 10%;
+            width: 150px;
+            height: 150px;
+            background: #FFD700;
+            border-radius: 50%;
+            box-shadow: 0 0 50px #FFD700;
+            animation: rotate 20s linear infinite;
+        }
+
+        /* Twarz słońca */
+        .sun::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, #FFF8DC 10%, transparent 10%);
+            border-radius: 50%;
+        }
+
+        /* Oczy słońca */
+        .eye {
+            position: absolute;
+            width: 15px;
+            height: 20px;
+            background: #333;
+            border-radius: 50%;
+            top: 40%;
+        }
+
+        .eye-left {
+            left: 30%;
+        }
+
+        .eye-right {
+            right: 30%;
+        }
+
+        /* Uśmiech słońca */
+        .smile {
+            position: absolute;
+            width: 60px;
+            height: 30px;
+            border: 3px solid #333;
+            border-top: none;
+            border-radius: 0 0 60px 60px;
+            top: 55%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Promienie słońca */
+        .ray {
+            position: absolute;
+            background: #FFD700;
+            border-radius: 10px;
+        }
+
+        .ray1 { width: 20px; height: 60px; top: -70px; left: 65px; }
+        .ray2 { width: 60px; height: 20px; top: 65px; left: -70px; }
+        .ray3 { width: 20px; height: 60px; bottom: -70px; left: 65px; }
+        .ray4 { width: 60px; height: 20px; top: 65px; right: -70px; }
+        .ray5 { width: 20px; height: 50px; top: -40px; left: 20px; transform: rotate(45deg); }
+        .ray6 { width: 20px; height: 50px; top: -40px; right: 20px; transform: rotate(-45deg); }
+        .ray7 { width: 20px; height: 50px; bottom: -40px; left: 20px; transform: rotate(-45deg); }
+        .ray8 { width: 20px; height: 50px; bottom: -40px; right: 20px; transform: rotate(45deg); }
+
+        /* Główny napis */
+        .message {
+            text-align: center;
+            z-index: 10;
+            animation: fadeIn 2s ease-in;
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: #FF1493;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Serduszka */
+        .heart {
+            position: absolute;
+            color: #FF69B4;
+            font-size: 2rem;
+            animation: fall 10s linear infinite;
+        }
+
+        .heart1 { left: 10%; animation-delay: 0s; }
+        .heart2 { left: 30%; animation-delay: 2s; }
+        .heart3 { left: 50%; animation-delay: 4s; }
+        .heart4 { left: 70%; animation-delay: 6s; }
+        .heart5 { left: 90%; animation-delay: 8s; }
+
+        /* Animacje */
+        @keyframes float {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(30px); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                opacity: 1;
+                transform: translateX(0) rotate(0deg);
+            }
+            100% {
+                top: 110%;
+                opacity: 0;
+                transform: translateX(20px) rotate(360deg);
+            }
+        }
+
+        /* Responsywność */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .sun {
+                width: 100px;
+                height: 100px;
+            }
+            .ray { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Chmurki -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+    <!-- Słońce -->
+    <div class="sun">
+        <div class="eye eye-left"></div>
+        <div class="eye eye-right"></div>
+        <div class="smile"></div>
+        <div class="ray ray1"></div>
+        <div class="ray ray2"></div>
+        <div class="ray ray3"></div>
+        <div class="ray ray4"></div>
+        <div class="ray ray5"></div>
+        <div class="ray ray6"></div>
+        <div class="ray ray7"></div>
+        <div class="ray ray8"></div>
+    </div>
+
+    <!-- Główny napis -->
+    <div class="message">
+        <h1>Dzień dobry kochanie!</h1>
+    </div>
+
+    <!-- Spadające serduszka -->
+    <div class="heart heart1">❤️</div>
+    <div class="heart heart2">💕</div>
+    <div class="heart heart3">❤️</div>
+    <div class="heart heart4">💕</div>
+    <div class="heart heart5">❤️</div>
+</body>
+</html>
